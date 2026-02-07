@@ -1,0 +1,61 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# 环境配置
+.env
+.env.local
+
+# 数据库（使用 volume 持久化）
+*.db
+*.db-shm
+*.db-wal
+data/
+
+# 静态文件（使用 volume 持久化）
+app/static/
+static/
+
+# 测试输出
+test_output/
+
+# 日志
+*.log
+
+# 测试
+tests/
+pytest_cache/
+.coverage
+htmlcov/
+
+# 文档
+*.md
+INSTALL_*.md
+TTS_*.md
+AUDIO_*.md
+PROTAGONIST_*.md
+PURE_*.md
+QUICK_*.md
+
+# 其他
+Dockerfile
+.dockerignore
+*.sh
+*.ps1
+

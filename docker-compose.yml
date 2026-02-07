@@ -1,0 +1,94 @@
+services:
+  backend:
+    build: ./backend
+    container_name: script-generator-backend
+    restart: unless-stopped
+    # 不暴露端口，仅内部网络访问
+    expose:
+      - "8000"
+    volumes:
+      # 持久化数据库目录（使用命名卷，避免 Windows 文件锁定问题）
+      - db-data:/app/data
+      # 持久化静态文件目录（直接挂载到项目根目录）
+      - ./static:/app/static
+    environment:
+      # LLM 配置
+      - LLM_PROVIDER=${LLM_PROVIDER:-volcengine}
+      # 火山引擎
+      - VOLCENGINE_API_KEY=${VOLCENGINE_API_KEY}
+      - VOLCENGINE_MODEL=${VOLCENGINE_MODEL}
+      - VOLCENGINE_BASE_URL=${VOLCENGINE_BASE_URL}
+      # OpenAI
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      # 通义千问
+      - QWEN_API_KEY=${QWEN_API_KEY}
+      - QWEN_MODEL=${QWEN_MODEL}
+      # 智谱
+      - ZHIPU_API_KEY=${ZHIPU_API_KEY}
+      - ZHIPU_MODEL=${ZHIPU_MODEL}
+      # OpenRouter
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL}
+      # TTS 配置
+      - TTS_PROVIDER=${TTS_PROVIDER:-edge}
+      - MINIMAX_API_KEY=${MINIMAX_API_KEY}
+      - MINIMAX_GROUP_ID=${MINIMAX_GROUP_ID}
+      - BAIDU_TTS_API_KEY=${BAIDU_TTS_API_KEY}
+      - BAIDU_TTS_SECRET_KEY=${BAIDU_TTS_SECRET_KEY}
+      - BAIDU_TTS_APP_ID=${BAIDU_TTS_APP_ID}
+      - ALIYUN_TTS_ACCESS_KEY_ID=${ALIYUN_TTS_ACCESS_KEY_ID}
+      - ALIYUN_TTS_ACCESS_KEY_SECRET=${ALIYUN_TTS_ACCESS_KEY_SECRET}
+      - ALIYUN_TTS_APP_KEY=${ALIYUN_TTS_APP_KEY}
+      - TENCENT_TTS_SECRET_ID=${TENCENT_TTS_SECRET_ID}
+      - TENCENT_TTS_SECRET_KEY=${TENCENT_TTS_SECRET_KEY}
+      - TENCENT_TTS_APP_ID=${TENCENT_TTS_APP_ID}
+      # 图片生成配置
+      - FLUX_API_KEY=${FLUX_API_KEY}
+      - FLUX_API_URL=${FLUX_API_URL}
+      - MIDJOURNEY_API_KEY=${MIDJOURNEY_API_KEY}
+      - MIDJOURNEY_API_URL=${MIDJOURNEY_API_URL}
+      - KLING_API_KEY=${KLING_API_KEY}
+      - KLING_API_URL=${KLING_API_URL}
+      - JIMO_API_KEY=${JIMO_API_KEY}
+      - JIMO_ACCESS_KEY=${JIMO_ACCESS_KEY}
+      - JIMO_SECRET_KEY=${JIMO_SECRET_KEY}
+      - JIMO_API_URL=${JIMO_API_URL}
+      - JIMO_MODEL=${JIMO_MODEL}
+      # 视频生成配置
+      - RUNWAY_API_KEY=${RUNWAY_API_KEY}
+      - RUNWAY_API_URL=${RUNWAY_API_URL}
+      - PIKA_API_KEY=${PIKA_API_KEY}
+      - PIKA_API_URL=${PIKA_API_URL}
+      - KLING_VIDEO_API_KEY=${KLING_VIDEO_API_KEY}
+      - KLING_VIDEO_API_URL=${KLING_VIDEO_API_URL}
+      # 应用配置
+      - DEBUG=${DEBUG:-false}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-}
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ""
+    container_name: script-generator-frontend
+    restart: unless-stopped
+    ports:
+      - "8968:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db-data:
+    driver: local
+

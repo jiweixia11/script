@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+python-dotenv
+openai
+httpx
+aiosqlite
+python-multipart
+
+greenlet
+edge-tts
+requests
+pydub
+audioop-lts
+mutagen
